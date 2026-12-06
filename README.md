@@ -1,7 +1,8 @@
 # AWS Workbench
 
 A **browser-only** web console for managing AWS services (SQS queues, SNS topics, subscriptions, SMS, S3 buckets,
-DynamoDB tables, Secrets Manager, Lambda functions, EC2 instances, ECS clusters and ECR repositories) on local emulators or real AWS. There is no backend: the app
+DynamoDB tables, Secrets Manager, Lambda functions, EC2 instances, ECS clusters, ECR repositories, CodePipeline pipelines,
+CodeBuild projects and CodeDeploy applications) on local emulators or real AWS. There is no backend: the app
 talks to the AWS HTTP APIs directly from your browser, so it can be hosted as plain static files anywhere.
 
 The S3 console covers the full object workflow: bucket CRUD, folder navigation, uploads with progress (multipart for
@@ -23,6 +24,20 @@ revisions with container definitions, deregister) and running/stopping standalon
 The ECR console covers private repositories (create, delete, tag immutability, scan on push, encryption, tags), images
 (browse, filter tagged/untagged, view manifests, delete, run and review vulnerability scans), repository lifecycle
 policies and repository permissions. Task definitions can pick a container image straight from ECR.
+
+The CodePipeline console covers pipelines (create with a stage/action editor, edit the definition as JSON, delete,
+tags), the live stage graph with action status and messages, manual approvals (approve/reject with a comment), stage
+transition enable/disable, failed-stage retries, starting and stopping executions, and execution history with per-stage
+action details. Pipeline actions can be wired to the CodeBuild projects and CodeDeploy applications in the account.
+
+The CodeBuild console covers build projects (create and edit source, buildspec, environment, environment variables,
+artifacts, service role, timeouts and tags) and builds (start with a buildspec override, source version and variable
+overrides, stop, retry, build history and per-phase status with context messages).
+
+The CodeDeploy console covers applications (EC2/on-premises, Lambda and ECS compute platforms), deployment groups
+(configuration, tags filters, Auto Scaling groups, ECS services and load balancer pairs, rollback), deployments
+(S3, GitHub and inline AppSpec revisions, status, stop, targets and lifecycle events) and custom deployment
+configurations with minimum healthy hosts or canary/linear traffic routing.
 
 ## Build
 

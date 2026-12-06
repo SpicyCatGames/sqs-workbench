@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, HardDrive, KeyRound, Layers, Megaphone, Package, PanelLeftClose, PanelLeftOpen, Server, Smartphone } from 'lucide-react';
+import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, Hammer, HardDrive, KeyRound, Layers, Megaphone, Package, PanelLeftClose, PanelLeftOpen, Rocket, Server, Smartphone, Workflow } from 'lucide-react';
 import { cn } from '../lib/cn';
 
 const COLLAPSE_KEY = 'sqs-workbench:sidebar-collapsed';
@@ -91,6 +91,34 @@ const NAV: NavItem[] = [
     icon: <Package size={17} />,
     children: [
       { label: 'Repositories', path: '/ecr' },
+    ],
+  },
+  {
+    label: 'CodePipeline',
+    path: '/pipeline',
+    icon: <Workflow size={17} />,
+    children: [
+      { label: 'Pipelines', path: '/pipeline' },
+      { label: 'Create pipeline', path: '/pipeline/create' },
+    ],
+  },
+  {
+    label: 'CodeBuild',
+    path: '/codebuild',
+    icon: <Hammer size={17} />,
+    children: [
+      { label: 'Build projects', path: '/codebuild' },
+      { label: 'Create project', path: '/codebuild/create' },
+    ],
+  },
+  {
+    label: 'CodeDeploy',
+    path: '/codedeploy',
+    icon: <Rocket size={17} />,
+    children: [
+      { label: 'Applications', path: '/codedeploy' },
+      { label: 'Create application', path: '/codedeploy/create' },
+      { label: 'Deployment configurations', path: '/codedeploy/deployment-configs' },
     ],
   },
 ];

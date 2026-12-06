@@ -37,6 +37,17 @@ import { ServiceDetailPage } from './pages/ecs/ServiceDetailPage';
 import { TaskDefinitionsPage } from './pages/ecs/TaskDefinitionsPage';
 import { RepositoriesPage } from './pages/ecr/RepositoriesPage';
 import { RepositoryDetailPage } from './pages/ecr/RepositoryDetailPage';
+import { PipelinesPage } from './pages/pipeline/PipelinesPage';
+import { CreatePipelinePage } from './pages/pipeline/CreatePipelinePage';
+import { PipelineDetailPage } from './pages/pipeline/PipelineDetailPage';
+import { ProjectsPage } from './pages/codebuild/ProjectsPage';
+import { CreateProjectPage } from './pages/codebuild/CreateProjectPage';
+import { EditProjectPage } from './pages/codebuild/EditProjectPage';
+import { ProjectDetailPage } from './pages/codebuild/ProjectDetailPage';
+import { ApplicationsPage } from './pages/codedeploy/ApplicationsPage';
+import { CreateApplicationPage } from './pages/codedeploy/CreateApplicationPage';
+import { ApplicationDetailPage } from './pages/codedeploy/ApplicationDetailPage';
+import { DeploymentConfigsPage } from './pages/codedeploy/DeploymentConfigsPage';
 import { useSettings, useToast } from './lib/context';
 
 export default function App() {
@@ -90,6 +101,17 @@ export default function App() {
             <Route path="/ecs/task-definitions" element={<TaskDefinitionsPage />} />
             <Route path="/ecr" element={<RepositoriesPage />} />
             <Route path="/ecr/repositories/:name" element={<RepositoryDetailPage />} />
+            <Route path="/pipeline" element={<PipelinesPage />} />
+            <Route path="/pipeline/create" element={<CreatePipelinePage />} />
+            <Route path="/pipeline/pipelines/:name" element={<PipelineDetailPage />} />
+            <Route path="/codebuild" element={<ProjectsPage />} />
+            <Route path="/codebuild/create" element={<CreateProjectPage />} />
+            <Route path="/codebuild/projects/:name" element={<ProjectDetailPage />} />
+            <Route path="/codebuild/projects/:name/edit" element={<EditProjectPage />} />
+            <Route path="/codedeploy" element={<ApplicationsPage />} />
+            <Route path="/codedeploy/create" element={<CreateApplicationPage />} />
+            <Route path="/codedeploy/applications/:name" element={<ApplicationDetailPage />} />
+            <Route path="/codedeploy/deployment-configs" element={<DeploymentConfigsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
