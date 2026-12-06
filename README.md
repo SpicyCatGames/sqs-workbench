@@ -1,7 +1,7 @@
 # AWS Workbench
 
 A **browser-only** web console for managing AWS services (SQS queues, SNS topics, subscriptions, SMS, S3 buckets,
-DynamoDB tables, Secrets Manager and Lambda functions) on local emulators or real AWS. There is no backend: the app
+DynamoDB tables, Secrets Manager, Lambda functions, EC2 instances and ECS clusters) on local emulators or real AWS. There is no backend: the app
 talks to the AWS HTTP APIs directly from your browser, so it can be hosted as plain static files anywhere.
 
 The S3 console covers the full object workflow: bucket CRUD, folder navigation, uploads with progress (multipart for
@@ -12,6 +12,13 @@ The Lambda console covers the function lifecycle: create functions from inline c
 browser), uploaded .zip files or S3 packages, deploy code updates, invoke tests with JSON events (RequestResponse /
 Event / DryRun), edit configuration and environment variables, manage event source mappings, resource-based
 permissions, published versions and aliases, and tags.
+
+The EC2 console covers instances (list, launch, start/stop/reboot/terminate, details, security groups, networking,
+storage and tags), security groups (create, rules, tags), key pairs, AMIs and EBS volumes.
+
+The ECS console covers clusters (create, delete, services, tasks, container instances, tags), services (create,
+update desired count and task definition, delete, deployments, events, tasks, tags), task definitions (register new
+revisions with container definitions, deregister) and running/stopping standalone tasks.
 
 ## Build
 
