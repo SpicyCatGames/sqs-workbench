@@ -23,6 +23,18 @@ import { SecretDetailPage } from './pages/secrets/SecretDetailPage';
 import { FunctionsPage } from './pages/lambda/FunctionsPage';
 import { CreateFunctionPage } from './pages/lambda/CreateFunctionPage';
 import { FunctionDetailPage } from './pages/lambda/FunctionDetailPage';
+import { InstancesPage } from './pages/ec2/InstancesPage';
+import { InstanceDetailPage } from './pages/ec2/InstanceDetailPage';
+import { LaunchInstancePage } from './pages/ec2/LaunchInstancePage';
+import { SecurityGroupsPage } from './pages/ec2/SecurityGroupsPage';
+import { SecurityGroupDetailPage } from './pages/ec2/SecurityGroupDetailPage';
+import { KeyPairsPage } from './pages/ec2/KeyPairsPage';
+import { ImagesPage } from './pages/ec2/ImagesPage';
+import { VolumesPage } from './pages/ec2/VolumesPage';
+import { ClustersPage } from './pages/ecs/ClustersPage';
+import { ClusterDetailPage } from './pages/ecs/ClusterDetailPage';
+import { ServiceDetailPage } from './pages/ecs/ServiceDetailPage';
+import { TaskDefinitionsPage } from './pages/ecs/TaskDefinitionsPage';
 import { useSettings, useToast } from './lib/context';
 
 export default function App() {
@@ -62,6 +74,18 @@ export default function App() {
             <Route path="/lambda" element={<FunctionsPage />} />
             <Route path="/lambda/create" element={<CreateFunctionPage />} />
             <Route path="/lambda/functions/:name" element={<FunctionDetailPage />} />
+            <Route path="/ec2" element={<InstancesPage />} />
+            <Route path="/ec2/instances/:id" element={<InstanceDetailPage />} />
+            <Route path="/ec2/launch" element={<LaunchInstancePage />} />
+            <Route path="/ec2/security-groups" element={<SecurityGroupsPage />} />
+            <Route path="/ec2/security-groups/:groupId" element={<SecurityGroupDetailPage />} />
+            <Route path="/ec2/key-pairs" element={<KeyPairsPage />} />
+            <Route path="/ec2/images" element={<ImagesPage />} />
+            <Route path="/ec2/volumes" element={<VolumesPage />} />
+            <Route path="/ecs" element={<ClustersPage />} />
+            <Route path="/ecs/clusters/:name" element={<ClusterDetailPage />} />
+            <Route path="/ecs/clusters/:name/services/:serviceName" element={<ServiceDetailPage />} />
+            <Route path="/ecs/task-definitions" element={<TaskDefinitionsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
