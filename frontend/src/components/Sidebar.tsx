@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, Hammer, HardDrive, KeyRound, Layers, Megaphone, Package, PanelLeftClose, PanelLeftOpen, Rocket, Server, Smartphone, Workflow } from 'lucide-react';
+import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, Hammer, HardDrive, KeyRound, Layers, Megaphone, Package, PanelLeftClose, PanelLeftOpen, Rocket, Server, ShieldCheck, Smartphone, Workflow } from 'lucide-react';
 import { cn } from '../lib/cn';
 
 const COLLAPSE_KEY = 'sqs-workbench:sidebar-collapsed';
@@ -119,6 +119,19 @@ const NAV: NavItem[] = [
       { label: 'Applications', path: '/codedeploy' },
       { label: 'Create application', path: '/codedeploy/create' },
       { label: 'Deployment configurations', path: '/codedeploy/deployment-configs' },
+    ],
+  },
+  {
+    label: 'IAM',
+    path: '/iam',
+    icon: <ShieldCheck size={17} />,
+    children: [
+      { label: 'Dashboard', path: '/iam' },
+      { label: 'Users', path: '/iam/users' },
+      { label: 'User groups', path: '/iam/groups' },
+      { label: 'Roles', path: '/iam/roles' },
+      { label: 'Policies', path: '/iam/policies' },
+      { label: 'Account settings', path: '/iam/account' },
     ],
   },
 ];

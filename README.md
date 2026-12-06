@@ -2,7 +2,7 @@
 
 A **browser-only** web console for managing AWS services (SQS queues, SNS topics, subscriptions, SMS, S3 buckets,
 DynamoDB tables, Secrets Manager, Lambda functions, EC2 instances, ECS clusters, ECR repositories, CodePipeline pipelines,
-CodeBuild projects and CodeDeploy applications) on local emulators or real AWS. There is no backend: the app
+CodeBuild projects, CodeDeploy applications and IAM identities) on local emulators or real AWS. There is no backend: the app
 talks to the AWS HTTP APIs directly from your browser, so it can be hosted as plain static files anywhere.
 
 The S3 console covers the full object workflow: bucket CRUD, folder navigation, uploads with progress (multipart for
@@ -38,6 +38,13 @@ The CodeDeploy console covers applications (EC2/on-premises, Lambda and ECS comp
 (configuration, tags filters, Auto Scaling groups, ECS services and load balancer pairs, rollback), deployments
 (S3, GitHub and inline AppSpec revisions, status, stop, targets and lifecycle events) and custom deployment
 configurations with minimum healthy hosts or canary/linear traffic routing.
+
+The IAM console covers the dashboard (identity counts, sign-in link, security status, credential report download),
+users (create, group memberships, managed and inline policies, access keys with one-time secret display, console
+passwords, MFA devices, tags), user groups (members, managed and inline policies, tags), roles (create with a
+trusted-service or custom trust policy, permissions, trust relationships, instance profiles, tags), customer and
+AWS managed policies (JSON editor with templates, versions with default promotion, attached entities, tags) and
+account settings (alias, password policy).
 
 ## Build
 

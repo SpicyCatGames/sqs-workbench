@@ -48,6 +48,19 @@ import { ApplicationsPage } from './pages/codedeploy/ApplicationsPage';
 import { CreateApplicationPage } from './pages/codedeploy/CreateApplicationPage';
 import { ApplicationDetailPage } from './pages/codedeploy/ApplicationDetailPage';
 import { DeploymentConfigsPage } from './pages/codedeploy/DeploymentConfigsPage';
+import { DashboardPage } from './pages/iam/DashboardPage';
+import { UsersPage } from './pages/iam/UsersPage';
+import { CreateUserPage } from './pages/iam/CreateUserPage';
+import { UserDetailPage } from './pages/iam/UserDetailPage';
+import { GroupsPage } from './pages/iam/GroupsPage';
+import { GroupDetailPage } from './pages/iam/GroupDetailPage';
+import { RolesPage } from './pages/iam/RolesPage';
+import { CreateRolePage } from './pages/iam/CreateRolePage';
+import { RoleDetailPage } from './pages/iam/RoleDetailPage';
+import { PoliciesPage } from './pages/iam/PoliciesPage';
+import { CreatePolicyPage } from './pages/iam/CreatePolicyPage';
+import { PolicyDetailPage } from './pages/iam/PolicyDetailPage';
+import { AccountSettingsPage } from './pages/iam/AccountSettingsPage';
 import { useSettings, useToast } from './lib/context';
 
 export default function App() {
@@ -112,6 +125,19 @@ export default function App() {
             <Route path="/codedeploy/create" element={<CreateApplicationPage />} />
             <Route path="/codedeploy/applications/:name" element={<ApplicationDetailPage />} />
             <Route path="/codedeploy/deployment-configs" element={<DeploymentConfigsPage />} />
+            <Route path="/iam" element={<DashboardPage />} />
+            <Route path="/iam/users" element={<UsersPage />} />
+            <Route path="/iam/users/create" element={<CreateUserPage />} />
+            <Route path="/iam/users/:name" element={<UserDetailPage />} />
+            <Route path="/iam/groups" element={<GroupsPage />} />
+            <Route path="/iam/groups/:name" element={<GroupDetailPage />} />
+            <Route path="/iam/roles" element={<RolesPage />} />
+            <Route path="/iam/roles/create" element={<CreateRolePage />} />
+            <Route path="/iam/roles/:name" element={<RoleDetailPage />} />
+            <Route path="/iam/policies" element={<PoliciesPage />} />
+            <Route path="/iam/policies/create" element={<CreatePolicyPage />} />
+            <Route path="/iam/policies/:arn" element={<PolicyDetailPage />} />
+            <Route path="/iam/account" element={<AccountSettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
