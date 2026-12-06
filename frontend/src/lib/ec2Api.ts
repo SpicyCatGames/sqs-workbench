@@ -344,7 +344,7 @@ async function listInstances(): Promise<{ instances: Ec2InstanceSummary[] }> {
     const instances: Ec2InstanceSummary[] = [];
     let nextToken: string | undefined;
     do {
-      const resp = await client.send(new DescribeInstancesCommand({ NextToken: nextToken, MaxResults: 1000 }));
+      const resp = await client.send(new DescribeInstancesCommand({ NextToken: nextToken, MaxResults: 100 }));
       for (const reservation of resp.Reservations ?? []) {
         for (const instance of reservation.Instances ?? []) {
           instances.push(mapInstance(instance));
@@ -514,7 +514,7 @@ async function listImages(): Promise<{ images: Ec2Ami[] }> {
     const images: Ec2Ami[] = [];
     let nextToken: string | undefined;
     do {
-      const resp = await client.send(new DescribeImagesCommand({ NextToken: nextToken, MaxResults: 1000 }));
+      const resp = await client.send(new DescribeImagesCommand({ NextToken: nextToken, MaxResults: 100 }));
       for (const image of resp.Images ?? []) {
         images.push({
           imageId: image.ImageId ?? '',
@@ -548,7 +548,7 @@ async function listInstanceTypes(): Promise<{ instanceTypes: Ec2InstanceType[] }
     let nextToken: string | undefined;
     do {
       const resp = await client.send(
-        new DescribeInstanceTypesCommand({ NextToken: nextToken, MaxResults: 1000 }),
+        new DescribeInstanceTypesCommand({ NextToken: nextToken, MaxResults: 100 }),
       );
       for (const t of resp.InstanceTypes ?? []) {
         instanceTypes.push({
