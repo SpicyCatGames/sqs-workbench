@@ -35,6 +35,8 @@ import { ClustersPage } from './pages/ecs/ClustersPage';
 import { ClusterDetailPage } from './pages/ecs/ClusterDetailPage';
 import { ServiceDetailPage } from './pages/ecs/ServiceDetailPage';
 import { TaskDefinitionsPage } from './pages/ecs/TaskDefinitionsPage';
+import { RepositoriesPage } from './pages/ecr/RepositoriesPage';
+import { RepositoryDetailPage } from './pages/ecr/RepositoryDetailPage';
 import { useSettings, useToast } from './lib/context';
 
 export default function App() {
@@ -86,6 +88,8 @@ export default function App() {
             <Route path="/ecs/clusters/:name" element={<ClusterDetailPage />} />
             <Route path="/ecs/clusters/:name/services/:serviceName" element={<ServiceDetailPage />} />
             <Route path="/ecs/task-definitions" element={<TaskDefinitionsPage />} />
+            <Route path="/ecr" element={<RepositoriesPage />} />
+            <Route path="/ecr/repositories/:name" element={<RepositoryDetailPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

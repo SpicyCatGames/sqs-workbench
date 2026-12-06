@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Container, FileCode2, Plus, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { Container, FileCode2, Package, Plus, RefreshCw, Search, Trash2 } from 'lucide-react';
 import { ecsApi, type EcsContainerDef, type EcsTaskDefinition } from '../../lib/ecsApi';
 import { errorMessage, useToast } from '../../lib/context';
 import { formatIsoDate, useReload } from '../../lib/useReload';
@@ -22,6 +22,7 @@ import {
 } from '../../components/ui';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { formatCpu, formatMemory, taskDefLabel, TaskDefinitionStatusBadge } from './EcsUi';
+import { EcrImagePicker } from '../ecr/EcrImagePicker';
 
 interface ContainerForm {
   name: string;
@@ -106,6 +107,7 @@ export function TaskDefinitionsPage() {
   const [executionRole, setExecutionRole] = useState('');
   const [taskRole, setTaskRole] = useState('');
   const [containers, setContainers] = useState<ContainerForm[]>([emptyContainer()]);
+  const [ecrPickIndex, setEcrPickIndex] = useState<number | null>(null);
 
   const { loading, error, load } = useReload(async () => {
     const res = await ecsApi.listTaskDefinitions();
@@ -414,7 +416,22 @@ export function TaskDefinitionsPage() {
                   <TextInput value={c.name} onChange={(e) => patchContainer(i, { name: e.target.value })} placeholder="app" />
                 </Field>
                 <Field label="Image">
-                  <TextInput value={c.image} onChange={(e) => patchContainer(i, { image: e.target.value })} placeholder="nginx:latest" spellCheck={false} />
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <TextInput
+                      value={c.image}
+                      onChange={(e) => patchContainer(i, { image: e.target.value })}
+                      placeholder="nginx:latest"
+                      spellCheck={false}
+                    />
+                    <Button
+                      variant="secondary"
+                      title="Choose an image from Amazon ECR"
+                      onClick={() => setEcrPickIndex(i)}
+                      style={{ whiteSpace: 'nowrap' }}
+                    >
+                      <Package size={14} /> ECR
+                    </Button>
+                  </div>
                 </Field>
                 <Field label="CPU (units)">
                   <TextInput value={c.cpu} onChange={(e) => patchContainer(i, { cpu: e.target.value })} placeholder="128" />
@@ -511,6 +528,15 @@ export function TaskDefinitionsPage() {
           </div>
         )}
       </Modal>
+
+      <EcrImagePicker
+        open={ecrPickIndex !== null}
+        onClose={() => setEcrPickIndex(null)}
+        onSelect={(image) => {
+          if (ecrPickIndex === null) return;
+          patchContainer(ecrPickIndex, { image });
+        }}
+      />
 
       <ConfirmDialog
         open={!!deregisterTarget}

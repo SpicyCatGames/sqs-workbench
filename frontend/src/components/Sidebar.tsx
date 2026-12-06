@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, HardDrive, KeyRound, Layers, Megaphone, PanelLeftClose, PanelLeftOpen, Server, Smartphone } from 'lucide-react';
+import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, HardDrive, KeyRound, Layers, Megaphone, Package, PanelLeftClose, PanelLeftOpen, Server, Smartphone } from 'lucide-react';
 import { cn } from '../lib/cn';
 
 const COLLAPSE_KEY = 'sqs-workbench:sidebar-collapsed';
@@ -83,6 +83,14 @@ const NAV: NavItem[] = [
     children: [
       { label: 'Clusters', path: '/ecs', icon: <Layers size={15} /> },
       { label: 'Task definitions', path: '/ecs/task-definitions', icon: <FileCode2 size={15} /> },
+    ],
+  },
+  {
+    label: 'ECR',
+    path: '/ecr',
+    icon: <Package size={17} />,
+    children: [
+      { label: 'Repositories', path: '/ecr' },
     ],
   },
 ];
