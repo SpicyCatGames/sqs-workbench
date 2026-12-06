@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Boxes, ChevronRight, Database, FunctionSquare, HardDrive, KeyRound, Megaphone, PanelLeftClose, PanelLeftOpen, Smartphone } from 'lucide-react';
+import { Boxes, ChevronRight, Container, Database, FileCode2, FunctionSquare, HardDrive, KeyRound, Layers, Megaphone, PanelLeftClose, PanelLeftOpen, Server, Smartphone } from 'lucide-react';
 import { cn } from '../lib/cn';
 
 const COLLAPSE_KEY = 'sqs-workbench:sidebar-collapsed';
@@ -63,11 +63,34 @@ const NAV: NavItem[] = [
     icon: <FunctionSquare size={17} />,
     children: [{ label: 'Functions', path: '/lambda' }],
   },
+  {
+    label: 'EC2',
+    path: '/ec2',
+    icon: <Server size={17} />,
+    children: [
+      { label: 'Instances', path: '/ec2' },
+      { label: 'Launch instance', path: '/ec2/launch' },
+      { label: 'Security groups', path: '/ec2/security-groups' },
+      { label: 'Key pairs', path: '/ec2/key-pairs' },
+      { label: 'AMIs', path: '/ec2/images' },
+      { label: 'Volumes', path: '/ec2/volumes' },
+    ],
+  },
+  {
+    label: 'ECS',
+    path: '/ecs',
+    icon: <Container size={17} />,
+    children: [
+      { label: 'Clusters', path: '/ecs', icon: <Layers size={15} /> },
+      { label: 'Task definitions', path: '/ecs/task-definitions', icon: <FileCode2 size={15} /> },
+    ],
+  },
 ];
 
 function matches(item: NavItem, pathname: string): boolean {
   if (!item.path) return false;
   if (item.path === '/') return pathname === '/';
+  // A nested page (e.g. /ec2/launch) still belongs to the parent entry (/ec2).
   return pathname === item.path || pathname.startsWith(item.path + '/');
 }
 
