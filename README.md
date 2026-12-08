@@ -5,6 +5,10 @@ DynamoDB tables, Secrets Manager, Lambda functions, EC2 instances, ECS clusters,
 CodeBuild projects, CodeDeploy applications and IAM identities) on local emulators or real AWS. There is no backend: the app
 talks to the AWS HTTP APIs directly from your browser, so it can be hosted as plain static files anywhere.
 
+# Screenshots
+
+| <a href="screenshots/screenshot_queues.png"><img src="screenshots/screenshot_ec2.png" alt="Queues page" width="450" height="240" style="object-fit: fill; border-radius: 8px;"></a> |
+
 ## Quick Start
 ### Floci:
 When running floci, add `-e FLOCI_SECURITY_EXTRA_CORS_ALLOWED_ORIGINS="http://localhost:8080,http://localhost:3000" ` to 
