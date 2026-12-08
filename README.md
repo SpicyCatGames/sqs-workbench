@@ -18,6 +18,7 @@ cd ..
 node scripts/serve-static.mjs
 # -> http://localhost:8080
 ```
+Once you open the website at http://localhost:8080, click settings button on top right and add the floci url.
 
 ## Build
 
