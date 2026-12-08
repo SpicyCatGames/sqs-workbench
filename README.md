@@ -7,7 +7,7 @@ talks to the AWS HTTP APIs directly from your browser, so it can be hosted as pl
 
 # Screenshots
 
-| <a href="screenshots/screenshot_queues.png"><img src="screenshots/screenshot_ec2.png" alt="Queues page" width="450" height="240" style="object-fit: fill; border-radius: 8px;"></a> |
+| <a href="screenshots/screenshot_ec2.jpg"><img src="screenshots/screenshot_ec2.jpg" alt="Queues page" width="450" height="240" style="object-fit: fill; border-radius: 8px;"></a> |
 
 ## Quick Start
 ### Floci:
