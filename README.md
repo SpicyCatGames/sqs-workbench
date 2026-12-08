@@ -16,8 +16,8 @@ npm install
 npm run build
 cd ..
 node scripts/serve-static.mjs
-```
 # -> http://localhost:8080
+```
 
 ## Build
 
