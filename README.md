@@ -24,6 +24,30 @@ node scripts/serve-static.mjs
 ```
 Once you open the website at http://localhost:8080, click settings button on top right and add the floci url.
 
+### Emulators without CORS support (fakecloud, ElasticMQ, stock floci):
+Some emulators don't send CORS headers, so the browser blocks their responses even though the emulator works fine
+from the CLI. Run the bundled CORS bridge next to the app and point the workbench at the bridge instead.
+
+Build and serve the app:
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+node scripts/serve-static.mjs
+# -> http://localhost:8080
+```
+
+In a second terminal, start the bridge (forwards `http://localhost:4567` → the emulator on `http://localhost:4566`):
+```bash
+cd frontend
+npm run cors-proxy
+```
+
+Once you open the website at http://localhost:8080, click settings button on top right and add `http://localhost:4567`
+(the bridge), not the emulator port directly. If the emulator isn't on port 4566, start the bridge with
+`TARGET=http://localhost:5000 PORT=4567 node scripts/cors-proxy.mjs`.
+
 ## Build
 
 ```bash
